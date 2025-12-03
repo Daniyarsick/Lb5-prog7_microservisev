@@ -29,19 +29,6 @@
 #### Микросервис 1: Статистика (`StatisticsView`)
 Микросервис агрегирует данные о голосах для конкретного опроса, подсчитывает общее количество голосов и процентное соотношение для каждого варианта ответа.
 
-**Пример реализации (poll_analytics/views.py):**
-```python
-class StatisticsView(APIView):
-    def get(self, request, poll_id):
-        poll = get_object_or_404(Poll, id=poll_id)
-        choices = poll.choice_set.annotate(annotated_vote_count=Count('votes')).all()
-        # ... расчет процентов ...
-        return Response({
-            'poll_id': poll.id,
-            'total_votes': total_votes,
-            'choices': choices_data
-        })
-```
 
 #### Микросервис 2: Сортировка и фильтрация (`PollsListView`)
 Позволяет фильтровать голосования по датам, искать по тексту вопроса и сортировать по популярности или дате создания.
